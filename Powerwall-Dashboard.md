@@ -1,35 +1,41 @@
-# Dashboard Examples
-
-## Grafana Dashboard
+# Grafana Dashboard
 
 ![image](https://user-images.githubusercontent.com/836718/144769680-78b8abf4-4336-4672-9483-896b0476ec44.png)
 
 Instructions to set up a Grafana stack for this dashboard is located here: https://github.com/jasonacox/powerwall_monitor (this is a fork that is redesigned to use pypowerwall's caching proxy).
 
-### Monitoring the Tesla Powerwall with the TICK framework
-
-### Requirements
-* docker
-* docker-compose
-
 ### Installation
 
-#### Docker Containers
+This stack uses the following tools that run in docker compose containers:
+* **Telegraf** to pull poll data.
+* **pyPowerwall Cache** to pull data from the Tesla Powerwall
+* **InnoDB** to store the poll data
+* **Grafana** to render the dashboard
 
-
-* edit `powerwall.yml` and look for the section under `pypowerall` and update the following details for your Powerwall:
+1. Run this from the folder to pull down the dashboard setup files:
+```bash
+# Pull the Powerwall Dashboard Setup files
+git clone https://github.com/jasonacox/powerwall_monitor.git
+```
+2. Edit the docker compose configuration
+```
+nano powerwall.yml  # or vim
+```
+Look for the section under `pypowerall` and update the following details for your Powerwall:
 ```yml
             PW_PASSWORD: "password"
             PW_EMAIL: "email@example.com"
             PW_HOST: "192.168.91.1"
             PW_TIMEZONE: "Australia/Adelaide"
 ```
-
-* Start the docker containers: `docker-compose -f powerwall.yml up -d`
-
-#### InfluxDB
-
-* Connect to the Influx database shell: `docker exec -it influxdb influx`
+3. Launch the stack of docker containers:
+```bash
+docker-compose -f powerwall.yml up -d
+```
+4. Update InfluxDB schema for the dashboard:
+```bash
+docker exec -it influxdb influx
+```
 * At the database prompt, you will need to enter (copy/paste) the following commands after you adjust the timezone (tz) as appropriate:
 	```sql
 	USE powerwall
@@ -46,7 +52,11 @@ Instructions to set up a Grafana stack for this dashboard is located here: https
 
 Note: the database queries are set to use `Australia/Adelaide` as timezone. Edit the database commands above to replace `Australia/Adelaide` with your own timezone.
 
-#### Grafana Setup
+
+
+
+
+5. Grafana Setup
 
 * Open up Grafana in a browser at `http://<server ip>:9000` and login with `admin/admin`
 * From `Configuration\Data Sources`, add `InfluxDB` database with:
@@ -68,7 +78,7 @@ Note: the database queries are set to use `Australia/Adelaide` as timezone. Edit
 
 
 
-## Splunk Dashboard
+# Splunk Dashboard
 
 You can push Powerwall data into a tiny installation of Splunk (see [TinySplunk](https://github.com/jasonacox/TinySplunk)) and get a graphs like this:
 
