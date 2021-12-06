@@ -1,3 +1,3 @@
 Welcome to the pypowerwall wiki!
 
-* Dashboard Examples
+* [Dashboard Examples](https://github.com/jasonacox/pypowerwall/wiki/Powerwall-Dashboard)
